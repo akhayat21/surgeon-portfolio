@@ -1,0 +1,9 @@
+{
+  "_where": "The Awards page. Reached from the top-nav 'Awards' link and the URL /awards.",
+  "_visibleNote": "Set visible to false to hide this page (nav link disappears, URL stops working).",
+  "visible": true,
+  "navLabel": "Awards",
+  "tabTitle": "Awards · Dr. Eleanor Voss",
+  "eyebrow": "Recognition",
+  "title": "Honors & distinctions."
+}

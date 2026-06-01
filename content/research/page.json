@@ -1,0 +1,10 @@
+{
+  "_where": "The Research page. Reached from the top-nav 'Research' link and the URL /research.",
+  "_visibleNote": "Set visible to false to hide this page (nav link disappears, URL stops working).",
+  "visible": true,
+  "navLabel": "Research",
+  "tabTitle": "Research · Dr. Eleanor Voss",
+  "eyebrow": "Selected Research",
+  "title": "Publications that move the field.",
+  "lead": "A selection of peer-reviewed work spanning regenerative medicine, surgical technique, transplantation, and data science. Filter by theme."
+}

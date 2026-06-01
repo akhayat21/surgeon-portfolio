@@ -1,15 +1,15 @@
-/** All page interactions: nav state, scroll-spy, progress, reveals, counters, filters. */
+/**
+ * Page-wide interactions that live for the whole session: nav scroll state,
+ * the top progress bar, research filters, and the mobile menu. Per-page enter
+ * effects (reveals, stat counters) are exported below and driven by the router.
+ */
 export function initInteractions(): void {
   const nav = document.getElementById("nav")!;
   const progressBar = document.getElementById("progress-bar")!;
-  const navLinks = Array.from(
-    document.querySelectorAll<HTMLAnchorElement>(".nav__links a[data-nav]")
-  );
-  const sections = Array.from(
-    document.querySelectorAll<HTMLElement>("main section[id]")
-  );
 
   // ── Nav background + scroll progress bar ──
+  // Only one page is in flow at a time and each starts at the top, so this
+  // naturally measures the *current* page's scroll.
   const onScroll = () => {
     const y = window.scrollY;
     nav.classList.toggle("is-scrolled", y > 40);
@@ -18,54 +18,6 @@ export function initInteractions(): void {
   };
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
-
-  // ── Scroll-spy: highlight the section crossing the viewport's centre ──
-  const setActive = (id: string) => {
-    navLinks.forEach((a) =>
-      a.classList.toggle("is-active", a.dataset.nav === id)
-    );
-  };
-  const spy = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((e) => {
-        if (e.isIntersecting) setActive(e.target.id);
-      });
-    },
-    { rootMargin: "-45% 0px -45% 0px", threshold: 0 }
-  );
-  sections.forEach((s) => spy.observe(s));
-
-  // ── Reveal-on-scroll ──
-  const revealObs = new IntersectionObserver(
-    (entries, obs) => {
-      entries.forEach((e) => {
-        if (e.isIntersecting) {
-          e.target.classList.add("in-view");
-          obs.unobserve(e.target);
-        }
-      });
-    },
-    { threshold: 0.12, rootMargin: "0px 0px -8% 0px" }
-  );
-  document.querySelectorAll(".reveal").forEach((el) => revealObs.observe(el));
-
-  // ── Animated stat counters (fire once when stats scroll in) ──
-  const statsEl = document.getElementById("stats");
-  if (statsEl) {
-    const countObs = new IntersectionObserver(
-      (entries, obs) => {
-        entries.forEach((e) => {
-          if (!e.isIntersecting) return;
-          obs.disconnect();
-          statsEl
-            .querySelectorAll<HTMLElement>(".stat__num")
-            .forEach((el) => countUp(el, Number(el.dataset.target || 0)));
-        });
-      },
-      { threshold: 0.4 }
-    );
-    countObs.observe(statsEl);
-  }
 
   // ── Research filters ──
   const filters = document.getElementById("filters");
@@ -99,6 +51,21 @@ export function initInteractions(): void {
   document
     .querySelectorAll(".nav__links a")
     .forEach((a) => a.addEventListener("click", closeMenu));
+}
+
+/** Reveal every `.reveal` element inside a page (called by the router on enter). */
+export function revealPage(pageEl: HTMLElement): void {
+  pageEl.querySelectorAll(".reveal").forEach((el) => el.classList.add("in-view"));
+}
+
+/** Reset and re-run the stat counters so they animate each time About is entered. */
+export function runStatCounters(): void {
+  const statsEl = document.getElementById("stats");
+  if (!statsEl) return;
+  statsEl.querySelectorAll<HTMLElement>(".stat__num").forEach((el) => {
+    el.textContent = "0";
+    countUp(el, Number(el.dataset.target || 0));
+  });
 }
 
 /** Ease-out count from 0 to target, formatted with thousands separators. */

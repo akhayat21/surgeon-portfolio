@@ -1,0 +1,10 @@
+# Dependencies
+node_modules/
+
+# Build output — rebuilt fresh by the GitHub Actions deploy workflow
+dist/
+
+# Tooling / OS noise
+.playwright-mcp/
+*.local
+.DS_Store

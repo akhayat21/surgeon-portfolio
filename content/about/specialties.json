@@ -1,0 +1,12 @@
+{
+  "_where": "The 'Areas of focus' chips (the little rounded pills) on the About page.",
+  "_howToEdit": "Each line in the list is one chip. Add or remove a chip by adding or removing a \"...\" line (keep a comma between them).",
+  "specialties": [
+    "Minimally Invasive Cardiac Surgery",
+    "Heart & Lung Transplantation",
+    "Complex Aortic Reconstruction",
+    "Regenerative Cardiac Tissue Engineering",
+    "Robotic-Assisted Valve Repair",
+    "Mechanical Circulatory Support"
+  ]
+}

@@ -54,13 +54,24 @@ html {
 
 body {
   font-family: var(--sans);
-  background: var(--ivory);
+  /* Warm base behind the persistent helix — also the graceful fallback if
+     WebGL fails to initialise. Fixed so it stays put as pages swap. */
+  background:
+    radial-gradient(120% 90% at 78% 30%, rgba(110, 156, 135, 0.16), transparent 60%),
+    radial-gradient(90% 80% at 12% 90%, rgba(196, 160, 90, 0.12), transparent 55%),
+    linear-gradient(180deg, #faf8f1 0%, #f4efe4 100%);
+  background-attachment: fixed;
   color: var(--ink);
   line-height: 1.6;
   font-size: 17px;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   overflow-x: hidden;
+}
+
+main {
+  position: relative;
+  z-index: 1;
 }
 
 ::selection {
@@ -145,18 +156,88 @@ section[id] {
   margin-bottom: 1.1rem;
 }
 
-/* Alternating surfaces for easy visual tracking */
-.about {
-  background: var(--ivory);
+/* ───────────── Persistent scene layer + page routing model ───────────── */
+/* The WebGL canvas is a fixed full-viewport background behind every page:
+   prominent on Home, faint behind the translucent page surface elsewhere. */
+.scene {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
 }
-.research {
-  background: var(--ivory-2);
+.scene__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  transition: opacity 0.6s var(--ease);
 }
-.activities {
-  background: var(--ivory);
+.scene__veil {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  /* Home: fade the helix out toward the left so the headline stays crisp. */
+  background: linear-gradient(
+    100deg,
+    rgba(247, 244, 236, 0.82) 0%,
+    rgba(247, 244, 236, 0.5) 32%,
+    rgba(247, 244, 236, 0) 58%
+  );
+  transition: background 0.6s var(--ease);
 }
-.awards {
-  background: var(--ivory-2);
+body.route-home .scene__canvas {
+  opacity: 1;
+}
+/* Content pages: helix recedes to a faint texture behind the page surface. */
+body.route-page .scene__canvas {
+  opacity: 0.15;
+}
+body.route-page .scene__veil {
+  background: rgba(247, 244, 236, 0.45);
+}
+
+/* Pages: one section is shown at a time; the router swaps .is-current. */
+.page {
+  display: none;
+}
+.page.is-current {
+  display: block;
+  animation: page-enter 0.42s var(--ease) both;
+}
+.page--home.is-current {
+  display: flex;
+  align-items: center;
+}
+/* page-leave is declared after page-enter so it wins while both classes coexist. */
+.page.is-leaving {
+  animation: page-leave 0.26s var(--ease) both;
+}
+.page--content {
+  /* Translucent ivory so the faint helix peeks through while text stays legible. */
+  min-height: 100vh;
+  background: rgba(247, 244, 236, 0.86);
+}
+
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes page-leave {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
 }
 
 /* ─────────────────────── Scroll progress bar ─────────────────────── */
@@ -293,37 +374,11 @@ section[id] {
 
 /* ─────────────────────────────── Hero ─────────────────────────────── */
 .hero {
+  /* Background + veil now live in #scene; the hero page is transparent so the
+     full helix shows through. Display is set by .page--home.is-current. */
   position: relative;
-  height: 100vh;
-  min-height: 640px;
+  min-height: 100vh;
   width: 100%;
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-  background:
-    radial-gradient(120% 90% at 78% 30%, rgba(110, 156, 135, 0.16), transparent 60%),
-    radial-gradient(90% 80% at 12% 90%, rgba(196, 160, 90, 0.12), transparent 55%),
-    linear-gradient(180deg, #faf8f1 0%, #f4efe4 100%);
-}
-.hero__canvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  display: block;
-  z-index: 1;
-}
-.hero__veil {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  pointer-events: none;
-  background: linear-gradient(
-    100deg,
-    rgba(247, 244, 236, 0.82) 0%,
-    rgba(247, 244, 236, 0.5) 32%,
-    rgba(247, 244, 236, 0) 58%
-  );
 }
 .hero__content {
   position: relative;
@@ -903,7 +958,9 @@ section[id] {
 
 /* ─────────────────────────────── Contact ─────────────────────────────── */
 .contact {
-  background: var(--forest);
+  /* Translucent forest (overrides the ivory .page--content surface) so the
+     faint helix still registers behind the dark contact page. */
+  background: rgba(22, 38, 31, 0.9);
   color: var(--ivory);
   padding-bottom: 0;
 }
@@ -1031,8 +1088,8 @@ section[id] {
     transform: translateY(-7px) rotate(-45deg);
   }
 
-  /* Helix becomes a centred backdrop — strong veil keeps text crisp. */
-  .hero__veil {
+  /* Home helix becomes a centred backdrop — strong vertical veil keeps text crisp. */
+  body.route-home .scene__veil {
     background: linear-gradient(
       180deg,
       rgba(247, 244, 236, 0.25) 0%,
@@ -1076,5 +1133,11 @@ section[id] {
   .reveal {
     opacity: 1;
     transform: none;
+  }
+  /* Page swaps are instant — no fade/rise. (The router also skips the
+     leave delay under reduced motion.) */
+  .page.is-current,
+  .page.is-leaving {
+    animation: none;
   }
 }

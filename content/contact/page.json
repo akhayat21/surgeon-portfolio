@@ -1,0 +1,9 @@
+{
+  "_where": "The Contact page. Reached from the top-nav 'Contact' button and the URL /contact.",
+  "_visibleNote": "Set visible to false to hide this page (nav button disappears, URL stops working).",
+  "visible": true,
+  "navLabel": "Contact",
+  "tabTitle": "Contact · Dr. Eleanor Voss",
+  "eyebrow": "Get in touch",
+  "title": "For referrals, collaboration & speaking."
+}

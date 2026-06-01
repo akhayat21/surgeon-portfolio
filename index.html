@@ -3,6 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Static fallback for first paint / no-JS. render.ts overwrites the
+         title and this description from /content/site.json at boot. -->
     <meta
       name="description"
       content="Dr. Eleanor Voss — Cardiothoracic & Transplant Surgeon. Research, clinical practice, and innovation in regenerative cardiac medicine."
@@ -22,132 +24,121 @@
     <!-- Scroll progress -->
     <div class="scroll-progress" aria-hidden="true"><span id="progress-bar"></span></div>
 
-    <!-- Navigation -->
+    <!-- Navigation. Brand text + the whole links list are filled by render.ts
+         from /content/ (site.json + each page.json). -->
     <header class="nav" id="nav">
-      <a href="#hero" class="nav__brand" aria-label="Home">
-        <span class="nav__monogram">EV</span>
-        <span class="nav__name">Dr. Eleanor Voss</span>
+      <a href="/" class="nav__brand" aria-label="Home">
+        <span class="nav__monogram" id="nav-monogram"></span>
+        <span class="nav__name" id="nav-name"></span>
       </a>
-      <nav class="nav__links" aria-label="Primary">
-        <a href="#about" data-nav="about">About</a>
-        <a href="#research" data-nav="research">Research</a>
-        <a href="#activities" data-nav="activities">Activities</a>
-        <a href="#awards" data-nav="awards">Awards</a>
-        <a href="#contact" data-nav="contact" class="nav__cta">Contact</a>
-      </nav>
+      <nav class="nav__links" aria-label="Primary"></nav>
       <button class="nav__toggle" id="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
     </header>
 
+    <!-- Persistent WebGL background: full hero on Home, faint helix elsewhere -->
+    <div class="scene" id="scene" aria-hidden="true">
+      <canvas class="scene__canvas" id="webgl"></canvas>
+      <div class="scene__veil"></div>
+    </div>
+
     <main>
-      <!-- ───────────────────────── HERO ───────────────────────── -->
-      <section class="hero" id="hero">
-        <canvas class="hero__canvas" id="webgl" aria-hidden="true"></canvas>
-        <div class="hero__veil" aria-hidden="true"></div>
+      <!-- ───────────────────────── HERO ─────────────────────────
+           Text is filled by render.ts from content/home/hero.json. -->
+      <section class="hero page page--home" id="hero">
         <div class="hero__content">
-          <p class="hero__eyebrow">Cardiothoracic &amp; Transplant Surgeon</p>
-          <h1 class="hero__title">
-            <span class="hero__pre">Dr.</span>
-            Eleanor <em>Voss</em>
-          </h1>
-          <p class="hero__credentials">MD &middot; PhD &middot; FACS</p>
+          <p class="hero__eyebrow" id="hero-eyebrow"></p>
+          <h1 class="hero__title" id="hero-title"></h1>
+          <p class="hero__credentials" id="hero-credentials"></p>
           <p class="hero__tagline" id="hero-tagline"></p>
           <div class="hero__actions">
-            <a href="#research" class="btn btn--solid">Explore the research</a>
-            <a href="#contact" class="btn btn--ghost">Get in touch</a>
+            <a href="/research" class="btn btn--solid" id="hero-primary"></a>
+            <a href="/contact" class="btn btn--ghost" id="hero-secondary"></a>
           </div>
         </div>
-        <a href="#about" class="hero__scroll" aria-label="Scroll to content">
-          <span>Scroll</span>
+        <a href="/about" class="hero__scroll" aria-label="Go to About">
+          <span id="hero-scroll-label"></span>
           <span class="hero__scroll-line"></span>
         </a>
       </section>
 
-      <!-- ───────────────────────── ABOUT ───────────────────────── -->
-      <section class="section about" id="about">
+      <!-- ───────────────────────── ABOUT ─────────────────────────
+           Headings + body from content/about/*. -->
+      <section class="section about page page--content" id="about">
         <div class="section__inner about__grid">
           <div class="about__portrait reveal">
             <div class="portrait">
-              <span class="portrait__monogram">EV</span>
+              <span class="portrait__monogram" id="portrait-monogram"></span>
               <div class="portrait__ring"></div>
             </div>
             <ul class="about__stats" id="stats"></ul>
           </div>
           <div class="about__body">
-            <p class="eyebrow reveal">Profile</p>
-            <h2 class="section__title reveal">A surgeon's hands, a scientist's questions.</h2>
+            <p class="eyebrow reveal" id="about-eyebrow"></p>
+            <h2 class="section__title reveal" id="about-title"></h2>
             <div class="about__bio" id="bio"></div>
             <div class="about__specialties reveal">
-              <h3 class="about__sub">Areas of focus</h3>
+              <h3 class="about__sub" id="about-focus-heading"></h3>
               <ul class="chips" id="specialties"></ul>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- ──────────────────────── RESEARCH ──────────────────────── -->
-      <section class="section research" id="research">
+      <!-- ──────────────────────── RESEARCH ────────────────────────
+           Headings from content/research/page.json; cards from papers.json. -->
+      <section class="section research page page--content" id="research">
         <div class="section__inner">
           <div class="section__head reveal">
-            <p class="eyebrow">Selected Research</p>
-            <h2 class="section__title">Publications that move the field.</h2>
-            <p class="section__lead">
-              A selection of peer-reviewed work spanning regenerative medicine, surgical
-              technique, transplantation, and data science. Filter by theme.
-            </p>
+            <p class="eyebrow" id="research-eyebrow"></p>
+            <h2 class="section__title" id="research-title"></h2>
+            <p class="section__lead" id="research-lead"></p>
           </div>
           <div class="research__filters reveal" id="filters" role="tablist" aria-label="Filter research by topic"></div>
           <div class="research__grid" id="papers"></div>
         </div>
       </section>
 
-      <!-- ─────────────────────── ACTIVITIES ─────────────────────── -->
-      <section class="section activities" id="activities">
+      <!-- ─────────────────────── ACTIVITIES ───────────────────────
+           Headings from content/activities/page.json; entries from timeline.json. -->
+      <section class="section activities page page--content" id="activities">
         <div class="section__inner">
           <div class="section__head reveal">
-            <p class="eyebrow">Engagement</p>
-            <h2 class="section__title">Talks, teaching &amp; the global stage.</h2>
-            <p class="section__lead">
-              Keynotes, live surgery, visiting professorships, and invited faculty across
-              the world's leading cardiovascular meetings.
-            </p>
+            <p class="eyebrow" id="activities-eyebrow"></p>
+            <h2 class="section__title" id="activities-title"></h2>
+            <p class="section__lead" id="activities-lead"></p>
           </div>
           <ol class="timeline" id="timeline"></ol>
         </div>
       </section>
 
-      <!-- ───────────────────────── AWARDS ───────────────────────── -->
-      <section class="section awards" id="awards">
+      <!-- ───────────────────────── AWARDS ─────────────────────────
+           Headings from content/awards/page.json; cards from awards.json. -->
+      <section class="section awards page page--content" id="awards">
         <div class="section__inner">
           <div class="section__head reveal">
-            <p class="eyebrow">Recognition</p>
-            <h2 class="section__title">Honors &amp; distinctions.</h2>
+            <p class="eyebrow" id="awards-eyebrow"></p>
+            <h2 class="section__title" id="awards-title"></h2>
           </div>
           <div class="awards__grid" id="awards-grid"></div>
         </div>
       </section>
 
-      <!-- ───────────────────────── CONTACT ───────────────────────── -->
-      <section class="section contact" id="contact">
+      <!-- ───────────────────────── CONTACT ─────────────────────────
+           Headings from content/contact/page.json; details from contact.json. -->
+      <section class="section contact page page--content" id="contact">
         <div class="section__inner contact__inner reveal">
-          <p class="eyebrow eyebrow--center">Get in touch</p>
-          <h2 class="section__title contact__title">
-            For referrals, collaboration &amp; speaking.
-          </h2>
+          <p class="eyebrow eyebrow--center" id="contact-eyebrow"></p>
+          <h2 class="section__title contact__title" id="contact-title"></h2>
           <a class="contact__email" id="contact-email" href="#">loading…</a>
           <p class="contact__location" id="contact-location"></p>
-          <div class="contact__links">
-            <a href="#" aria-label="ORCID">ORCID</a>
-            <a href="#" aria-label="PubMed">PubMed</a>
-            <a href="#" aria-label="LinkedIn">LinkedIn</a>
-            <a href="#" aria-label="Google Scholar">Scholar</a>
-          </div>
+          <div class="contact__links"></div>
         </div>
         <footer class="footer">
           <span id="footer-name"></span>
           <span class="footer__sep">·</span>
-          <span>This is a demonstration portfolio with placeholder content.</span>
+          <span id="footer-note"></span>
         </footer>
       </section>
     </main>

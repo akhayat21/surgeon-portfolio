@@ -1,0 +1,5 @@
+# Cloudflare Pages SPA fallback: serve index.html (HTTP 200) for every path so
+# clean URLs like /about work on a direct visit or a refresh. The client router
+# (src/ui/router.ts) then renders the right page. Vite copies this file from
+# public/ into dist/ unchanged.
+/*    /index.html   200

@@ -1,0 +1,9 @@
+{
+  "_where": "The About page. Reached from the top-nav 'About' link and the URL /about.",
+  "_visibleNote": "Set visible to false to hide this page: its nav link disappears and its URL stops working (visitors are sent home). Set it back to true to show it again.",
+  "visible": true,
+  "navLabel": "About",
+  "tabTitle": "About · Dr. Rami Madani",
+  "eyebrow": "Profile",
+  "title": "A surgeon's hands, a scientist's questions."
+}

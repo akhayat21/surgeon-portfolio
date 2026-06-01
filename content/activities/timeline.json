@@ -1,0 +1,49 @@
+{
+  "_where": "The vertical timeline of talks and engagements on the Activities page.",
+  "_howToEdit": "Each { ... } block is one timeline entry, shown newest first in the order listed here. To add one, copy a whole block and edit it; separate blocks with a comma.",
+  "_fields": "year = number · role = the small label (e.g. Keynote, Panelist) · title = the talk or session name · venue = the event or institution · location = city, country.",
+  "timeline": [
+    {
+      "year": 2024,
+      "role": "Keynote",
+      "title": "The Future of Regenerative Cardiac Surgery",
+      "venue": "American Heart Association · Scientific Sessions",
+      "location": "Chicago, USA"
+    },
+    {
+      "year": 2024,
+      "role": "Invited Faculty",
+      "title": "Masterclass in Minimally Invasive Valve Repair",
+      "venue": "European Association for Cardio-Thoracic Surgery",
+      "location": "Lisbon, Portugal"
+    },
+    {
+      "year": 2023,
+      "role": "Live Surgery",
+      "title": "Robotic Mitral Repair — Broadcast Theatre",
+      "venue": "Transcatheter Cardiovascular Therapeutics (TCT)",
+      "location": "San Francisco, USA"
+    },
+    {
+      "year": 2023,
+      "role": "Panelist",
+      "title": "Ethics of Engineered Organs",
+      "venue": "World Congress of Cardiology",
+      "location": "Dubai, UAE"
+    },
+    {
+      "year": 2022,
+      "role": "Visiting Professor",
+      "title": "Cardiac Tissue Engineering Lecture Series",
+      "venue": "Karolinska Institutet",
+      "location": "Stockholm, Sweden"
+    },
+    {
+      "year": 2021,
+      "role": "TEDx Speaker",
+      "title": "Growing a New Heart",
+      "venue": "TEDx Boston",
+      "location": "Boston, USA"
+    }
+  ]
+}

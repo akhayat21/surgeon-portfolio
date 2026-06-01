@@ -1,0 +1,43 @@
+{
+  "_where": "The award cards on the Awards page.",
+  "_howToEdit": "Each { ... } block is one award card. To add one, copy a whole block and edit it; separate blocks with a comma.",
+  "_fields": "year = number · name = the award title · organization = who gave it · note = the short description underneath.",
+  "awards": [
+    {
+      "year": 2024,
+      "name": "Distinguished Service Award",
+      "organization": "American College of Surgeons",
+      "note": "For sustained contributions to cardiothoracic surgical science."
+    },
+    {
+      "year": 2023,
+      "name": "Award for Clinical Excellence",
+      "organization": "The Lancet",
+      "note": "Recognizing the five-year bioengineered graft cohort study."
+    },
+    {
+      "year": 2022,
+      "name": "MERIT Award",
+      "organization": "National Institutes of Health",
+      "note": "Long-term funding for cardiac regeneration research."
+    },
+    {
+      "year": 2021,
+      "name": "Innovation Prize",
+      "organization": "Society of Thoracic Surgeons",
+      "note": "For advances in robotic-assisted aortic surgery."
+    },
+    {
+      "year": 2020,
+      "name": "Gold Medal",
+      "organization": "European Society of Cardiology",
+      "note": "Highest honor for translational cardiovascular research."
+    },
+    {
+      "year": 2019,
+      "name": "Rising Star in Surgery",
+      "organization": "Association of Academic Surgeons",
+      "note": "Early-career recognition for surgical innovation."
+    }
+  ]
+}

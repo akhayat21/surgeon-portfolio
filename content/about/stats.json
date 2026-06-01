@@ -1,0 +1,10 @@
+{
+  "_where": "The four animated number counters on the About page (next to the portrait).",
+  "_howToEdit": "Each block is one counter. 'value' is the number that counts up, 'suffix' is anything shown right after it (like a + sign), 'label' is the caption underneath.",
+  "stats": [
+    { "value": 18, "suffix": "+", "label": "Years in practice" },
+    { "value": 3200, "suffix": "+", "label": "Surgeries performed" },
+    { "value": 64, "suffix": "", "label": "Peer-reviewed papers" },
+    { "value": 12, "suffix": "", "label": "International awards" }
+  ]
+}

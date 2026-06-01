@@ -1,0 +1,13 @@
+{
+  "_where": "The Contact page details: the email address, the location line, and the row of social / profile links.",
+  "_emailNote": "The email is shown as the big link and is also what opens when a visitor clicks it.",
+  "email": "e.voss@meridianheart.org",
+  "location": "Meridian Heart Institute · Boston, MA",
+  "_socialNote": "Each { ... } block is one link in the row. 'label' is the text shown. 'url' is where it goes — to HIDE a link, set its url to an empty string \"\". Put a full web address in url (for example https://orcid.org/0000-0000-0000-0000).",
+  "socialLinks": [
+    { "label": "ORCID", "url": "#" },
+    { "label": "PubMed", "url": "#" },
+    { "label": "LinkedIn", "url": "#" },
+    { "label": "Scholar", "url": "#" }
+  ]
+}

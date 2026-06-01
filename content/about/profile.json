@@ -1,0 +1,9 @@
+{
+  "_where": "The About page body: the biography paragraphs and the small heading that sits above the 'areas of focus' chips.",
+  "_bioNote": "Each item in the list below is one paragraph. Add or remove paragraphs by adding or removing \"...\" lines (keep a comma between them).",
+  "bio": [
+    "Dr. Eleanor Voss is a cardiothoracic and transplant surgeon whose practice sits at the intersection of precision surgery and regenerative science. Over eighteen years she has performed more than three thousand procedures, with a particular focus on minimally invasive valve repair, heart and lung transplantation, and complex aortic reconstruction.",
+    "Alongside her clinical work she directs the Voss Laboratory for Cardiac Tissue Engineering, where her team develops bioengineered grafts and decellularized scaffolds aimed at repairing — and one day regrowing — damaged myocardium. Her research has been published across the world's leading medical journals and has reshaped how surgeons approach the failing heart."
+  ],
+  "focusHeading": "Areas of focus"
+}

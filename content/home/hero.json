@@ -1,0 +1,14 @@
+{
+  "_where": "The big landing screen at the very top of the homepage (the 'hero'). This is the first thing every visitor sees.",
+  "eyebrow": "Cardiothoracic & Transplant Surgeon",
+  "_titleNote": "The large name is shown as three parts: a small line on top, the first name, then an emphasised last name in green italics.",
+  "titleLead": "Dr.",
+  "titleName": "Eleanor",
+  "titleEmphasis": "Voss",
+  "credentials": "MD · PhD · FACS",
+  "tagline": "Pioneering minimally invasive cardiac surgery and regenerative medicine — translating bench research into outcomes that give patients more years, and better ones.",
+  "_buttonsNote": "The two buttons under the tagline. 'target' is where each button goes — keep it as a path like /research or /contact.",
+  "primaryButton": { "label": "Explore the research", "target": "/research" },
+  "secondaryButton": { "label": "Get in touch", "target": "/contact" },
+  "scrollLabel": "Scroll"
+}

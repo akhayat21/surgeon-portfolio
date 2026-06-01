@@ -1,0 +1,97 @@
+{
+  "_where": "The publication cards on the Research page.",
+  "_howToEdit": "Each { ... } block is one publication card. To add one, copy a whole block (including the curly braces) and edit it; separate blocks with a comma. The filter buttons at the top of the page are built automatically from the different 'topic' words you use here.",
+  "_fields": "title = paper name · journal = where it was published · year = number · type = label shown top-left (e.g. Review, Clinical Trial) · topic = which filter it belongs to · citations = number · doi = reference id · summary = the short description.",
+  "papers": [
+    {
+      "title": "Bioengineered Vascular Grafts for Coronary Revascularization: A Five-Year Cohort",
+      "journal": "New England Journal of Medicine",
+      "year": 2024,
+      "type": "Clinical Trial",
+      "topic": "Regenerative",
+      "citations": 214,
+      "doi": "10.1056/NEJMoa2401xxx",
+      "summary": "A prospective cohort demonstrating durable patency of tissue-engineered conduits in coronary bypass, with patency rates rivaling autologous grafts at five years."
+    },
+    {
+      "title": "Decellularized Myocardial Scaffolds Seeded with iPSC-Derived Cardiomyocytes",
+      "journal": "Nature Biomedical Engineering",
+      "year": 2023,
+      "type": "Original Research",
+      "topic": "Regenerative",
+      "citations": 187,
+      "doi": "10.1038/s41551-023-xxxxx",
+      "summary": "Functional re-endothelialization of decellularized cardiac scaffolds, restoring contractile activity in a large-animal infarct model."
+    },
+    {
+      "title": "Minimally Invasive Mitral Valve Repair: Ten-Year Outcomes",
+      "journal": "Journal of Thoracic and Cardiovascular Surgery",
+      "year": 2023,
+      "type": "Original Research",
+      "topic": "Surgery",
+      "citations": 142,
+      "doi": "10.1016/j.jtcvs.2023.xxxxx",
+      "summary": "Long-term durability and quality-of-life data favoring a right mini-thoracotomy approach over conventional sternotomy in degenerative mitral disease."
+    },
+    {
+      "title": "Ex Vivo Lung Perfusion in Marginal Donor Organs",
+      "journal": "The Lancet Respiratory Medicine",
+      "year": 2022,
+      "type": "Clinical Trial",
+      "topic": "Transplant",
+      "citations": 168,
+      "doi": "10.1016/S2213-2600(22)xxxxx",
+      "summary": "Normothermic perfusion expanded the usable donor pool by 31% without compromising one-year graft survival."
+    },
+    {
+      "title": "Robotic-Assisted Aortic Root Replacement: Technical Considerations",
+      "journal": "The Annals of Thoracic Surgery",
+      "year": 2022,
+      "type": "Review",
+      "topic": "Surgery",
+      "citations": 96,
+      "doi": "10.1016/j.athoracsur.2022.xxxxx",
+      "summary": "A step-by-step framework for robotic aortic root surgery, including cannulation strategy, cross-clamp logistics, and learning-curve analysis."
+    },
+    {
+      "title": "Machine Learning Risk Stratification in Cardiac Surgery",
+      "journal": "Circulation",
+      "year": 2021,
+      "type": "Original Research",
+      "topic": "Data Science",
+      "citations": 233,
+      "doi": "10.1161/CIRCULATIONAHA.121.xxxxx",
+      "summary": "A gradient-boosted model outperforming the EuroSCORE II in predicting 30-day mortality across a multicenter registry of 48,000 operations."
+    },
+    {
+      "title": "Regenerative Patch Therapy Following Myocardial Infarction",
+      "journal": "Nature Medicine",
+      "year": 2021,
+      "type": "Original Research",
+      "topic": "Regenerative",
+      "citations": 201,
+      "doi": "10.1038/s41591-021-xxxxx",
+      "summary": "An epicardial patch delivering growth factors improved ejection fraction and limited adverse remodeling in a first-in-human safety study."
+    },
+    {
+      "title": "Hybrid Coronary Revascularization: A Systematic Review",
+      "journal": "European Heart Journal",
+      "year": 2020,
+      "type": "Review",
+      "topic": "Surgery",
+      "citations": 159,
+      "doi": "10.1093/eurheartj/ehaa-xxxxx",
+      "summary": "Pooled analysis of 27 studies showing reduced length of stay and comparable MACE when combining minimally invasive bypass with PCI."
+    },
+    {
+      "title": "3D-Printed Patient-Specific Valve Models for Surgical Planning",
+      "journal": "JAMA Surgery",
+      "year": 2020,
+      "type": "Original Research",
+      "topic": "Data Science",
+      "citations": 118,
+      "doi": "10.1001/jamasurg.2020.xxxxx",
+      "summary": "Pre-operative rehearsal on printed anatomy reduced cross-clamp time and improved annular sizing accuracy in complex valve cases."
+    }
+  ]
+}

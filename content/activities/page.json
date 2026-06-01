@@ -1,0 +1,10 @@
+{
+  "_where": "The Activities page. Reached from the top-nav 'Activities' link and the URL /activities.",
+  "_visibleNote": "Set visible to false to hide this page (nav link disappears, URL stops working).",
+  "visible": true,
+  "navLabel": "Activities",
+  "tabTitle": "Activities · Dr. Eleanor Voss",
+  "eyebrow": "Engagement",
+  "title": "Talks, teaching & the global stage.",
+  "lead": "Keynotes, live surgery, visiting professorships, and invited faculty across the world's leading cardiovascular meetings."
+}
